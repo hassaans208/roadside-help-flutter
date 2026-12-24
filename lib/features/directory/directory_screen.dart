@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -80,14 +81,16 @@ class DirectoryScreen extends ConsumerWidget {
                             padding: const EdgeInsets.all(14),
                             child: Row(
                               children: [
-                                Container(
-                                  width: 44,
-                                  height: 44,
-                                  decoration: BoxDecoration(
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    width: 44,
+                                    height: 44,
                                     color: AppColors.green.withValues(alpha: 0.12),
-                                    borderRadius: BorderRadius.circular(12),
+                                    child: m.photo.isEmpty
+                                        ? const Icon(Icons.build_rounded, color: AppColors.green)
+                                        : Image.memory(base64Decode(m.photo.split(',').last), fit: BoxFit.cover),
                                   ),
-                                  child: const Icon(Icons.build_rounded, color: AppColors.green),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(

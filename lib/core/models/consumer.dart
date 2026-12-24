@@ -28,6 +28,7 @@ class Mechanic {
     required this.phone,
     required this.online,
     required this.workshopName,
+    required this.photo,
   });
 
   final String id;
@@ -36,6 +37,7 @@ class Mechanic {
   final String phone;
   final bool online;
   final String workshopName;
+  final String photo;
 
   factory Mechanic.fromJson(Map<String, dynamic> j) => Mechanic(
         id: j['id'] ?? '',
@@ -44,5 +46,6 @@ class Mechanic {
         phone: j['phone'] ?? '',
         online: j['online'] ?? false,
         workshopName: j['workshopName'] ?? '',
+        photo: j['photo'] ?? '',
       );
 }
